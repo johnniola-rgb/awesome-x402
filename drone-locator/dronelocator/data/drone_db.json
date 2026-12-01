@@ -1,0 +1,62 @@
+{
+  "_about": "Identification hints. Edit freely; reload by restarting. 'confidence' is how much a single match is worth (0-1). Entries marked 'verify' come from community reverse engineering, not from the manufacturer.",
+
+  "serial_manufacturer_codes": {
+    "_about": "First 4 characters of an ANSI/CTA-2063-A serial number (assigned by ICAO). The 5th character is the length of the rest (1-9, A-F = 10-15).",
+    "1581": "DJI",
+    "1587": "AgEagle / senseFly",
+    "1596": "Dronetag (broadcast module)",
+    "1710": "Atom UAV",
+    "1726": "Auterion",
+    "1785": "Watts Innovations",
+    "1787": "BlueMark (broadcast module)"
+  },
+
+  "broadcast_module_makers": ["Dronetag (broadcast module)", "BlueMark (broadcast module)"],
+
+  "dji_product_types": {
+    "_about": "DJI DroneID product_type byte. Source: Kismet DJI DroneID decoder and DroneSecurity (NDSS 2023). verify",
+    "1": "Inspire 1", "2": "Phantom 3 Series", "3": "Phantom 3 Pro", "4": "Phantom 3 Standard",
+    "5": "Matrice 100", "6": "ACEONE", "7": "WooKong-M", "8": "NAZA", "9": "A2", "10": "A3",
+    "11": "Phantom 4", "12": "MG-1", "14": "Matrice 600", "15": "Phantom 3 4K",
+    "16": "Mavic Pro", "17": "Inspire 2", "18": "Phantom 4 Pro", "20": "N3", "21": "Spark",
+    "23": "Matrice 600 Pro", "24": "Mavic Air", "25": "Matrice 200", "26": "Phantom 4 Series",
+    "27": "Phantom 4 Advanced", "28": "Matrice 210", "30": "Matrice 210 RTK", "31": "A3 AG",
+    "32": "MG-2", "34": "MG-1A", "35": "Phantom 4 RTK", "36": "Phantom 4 Pro V2.0",
+    "38": "MG-1P", "40": "MG-1P RTK", "41": "Mavic 2", "44": "Matrice 200 V2 Series",
+    "51": "Mavic 2 Enterprise", "53": "Mavic Mini", "58": "Mavic Air 2", "59": "P4 Multispectral",
+    "60": "Matrice 300 RTK", "61": "DJI FPV", "63": "Mini 2", "64": "Agras T10", "65": "Agras T30",
+    "66": "Air 2S", "67": "Matrice 30", "68": "Mavic 3", "69": "Mavic 2 Enterprise Advanced",
+    "70": "Mini SE"
+  },
+
+  "mac_oui": {
+    "_about": "First 3 bytes of a Wi-Fi MAC. Weak evidence on its own: BLE Remote ID usually uses random addresses.",
+    "60:60:1F": "DJI", "34:D2:62": "DJI", "48:1C:B9": "DJI",
+    "90:03:B7": "Parrot", "A0:14:3D": "Parrot", "00:12:1C": "Parrot", "00:26:7E": "Parrot", "90:3A:E6": "Parrot"
+  },
+
+  "ssid_patterns": [
+    {"regex": "^RID-1581F", "manufacturer": "DJI", "note": "DJI Remote ID beacon SSID"},
+    {"regex": "^RID-", "manufacturer": null, "note": "Remote ID beacon SSID"},
+    {"regex": "^(DJI|Mavic|Spark|MavicAir|Mini|Phantom)", "manufacturer": "DJI"},
+    {"regex": "^TELLO-", "manufacturer": "Ryze / DJI", "model": "Tello"},
+    {"regex": "^(ANAFI|Anafi|Bebop|Disco|Parrot)", "manufacturer": "Parrot"},
+    {"regex": "^(Autel|EVO|AUTEL)", "manufacturer": "Autel Robotics"},
+    {"regex": "^Skydio", "manufacturer": "Skydio"},
+    {"regex": "^(HolyStone|HS[0-9])", "manufacturer": "Holy Stone"},
+    {"regex": "^(Potensic|ATOM)", "manufacturer": "Potensic"}
+  ],
+
+  "rf_signatures": {
+    "_about": "Labels a direction-finding / SDR front end may attach to an emitter.",
+    "ocusync": "DJI (OcuSync / O2 / O3 / O4 link)",
+    "lightbridge": "DJI (Lightbridge link)",
+    "skylink": "Autel (SkyLink link)",
+    "elrs": "ExpressLRS radio control (FPV / custom build)",
+    "crossfire": "TBS Crossfire radio control (FPV / custom build)",
+    "frsky": "FrSky radio control",
+    "analog-fpv-5.8": "Analog 5.8 GHz FPV video",
+    "wifi-drone": "Wi-Fi-controlled consumer drone"
+  }
+}

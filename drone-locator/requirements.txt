@@ -1,0 +1,5 @@
+aiohttp>=3.9          # web server + WebSocket (required)
+scapy>=2.5            # Wi-Fi monitor-mode capture (--wifi / --pcap)
+bleak>=0.22           # Bluetooth scanning (--ble)
+pyserial>=3.5         # ESP32 / nRF receivers (--serial)
+pytest>=7             # tests

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dronelocator"
+version = "1.0.0"
+description = "Passive drone, take-off point and pilot locator (Remote ID, DJI DroneID, RF triangulation)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["aiohttp>=3.9"]
+
+[project.optional-dependencies]
+radios = ["scapy>=2.5", "bleak>=0.22", "pyserial>=3.5"]
+test = ["pytest>=7"]
+
+[project.scripts]
+dronelocator = "dronelocator.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["dronelocator*"]
+
+[tool.setuptools.package-data]
+dronelocator = ["data/*.json", "web/static/*", "web/static/vendor/leaflet/*", "web/static/vendor/leaflet/images/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

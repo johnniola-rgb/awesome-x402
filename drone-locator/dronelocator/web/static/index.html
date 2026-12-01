@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>Drone Locator</title>
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-theme="dark">
+<header>
+  <div class="brand">Drone Locator <span id="conn" class="pill bad">offline</span></div>
+  <div class="hdr-stats">
+    <span id="kitpos" class="muted">kit: no position</span>
+    <span id="srcs" class="muted"></span>
+  </div>
+  <div class="hdr-btns">
+    <button id="btn-gps" title="Send this tablet's GPS to the locator">Tablet GPS</button>
+    <button id="btn-sound" title="Beep on new alerts">Sound off</button>
+    <button id="btn-theme" title="Day / dark / red night-vision">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section id="view">
+    <div class="tabs">
+      <button class="tab active" data-view="map">Map</button>
+      <button class="tab" data-view="radar">Radar</button>
+      <label class="chk"><input type="checkbox" id="follow" checked> follow</label>
+    </div>
+    <div id="map"></div>
+    <canvas id="radar" hidden></canvas>
+    <div id="legend">
+      <span><i class="ico drone"></i>drone</span><span><i class="ico pilot"></i>pilot</span>
+      <span><i class="ico home"></i>take-off</span><span><i class="ico rf"></i>RF fix</span>
+      <span><i class="ico sensor"></i>sensor</span>
+    </div>
+  </section>
+
+  <aside>
+    <div id="alerts" class="panel">
+      <h2>Alerts <button id="btn-clear-alerts" class="small">clear</button></h2>
+      <ul id="alert-list"></ul>
+    </div>
+
+    <div class="panel">
+      <h2>Drones <span id="ndrones" class="muted"></span></h2>
+      <div id="tracks"></div>
+    </div>
+
+    <div class="panel">
+      <h2>RF emitters (no broadcast)</h2>
+      <div id="emitters" class="muted">none</div>
+    </div>
+
+    <div class="panel" id="df">
+      <h2>Take a bearing</h2>
+      <p class="muted small-text">Point the directional antenna at the strongest signal, hold the tablet
+        flat along the antenna, and record. Take bearings from 2+ spots at least 50&nbsp;m apart, with the
+        lines crossing at a wide angle.</p>
+      <div class="compass-row">
+        <div id="compass"><div id="needle"></div><span id="hdg">---°</span></div>
+        <div class="df-form">
+          <label>Emitter <input id="df-emitter" value="manual-1" maxlength="40"></label>
+          <label>Bearing ° <input id="df-bearing" type="number" min="0" max="359" step="1" inputmode="decimal"></label>
+          <label>Accuracy ±° <select id="df-sigma"><option>5</option><option selected>10</option><option>20</option></select></label>
+          <label>Antenna offset ° <input id="df-offset" type="number" value="0" step="1"></label>
+          <label>Belongs to <select id="df-track"><option value="">(unknown drone)</option></select></label>
+          <div class="row">
+            <button id="btn-compass">Use compass</button>
+            <button id="btn-record" class="primary">Record bearing</button>
+          </div>
+        </div>
+      </div>
+      <div id="df-msg" class="muted"></div>
+    </div>
+    <p class="footer muted">Receive-only. This tool never transmits to, jams or connects to any aircraft or controller.</p>
+  </aside>
+</main>
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

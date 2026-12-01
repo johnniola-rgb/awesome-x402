@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+logs/
+certs/
+tiles/
+.pytest_cache/
+*.egg-info/
